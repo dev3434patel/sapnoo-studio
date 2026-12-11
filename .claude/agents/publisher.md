@@ -1,6 +1,6 @@
 ---
 name: publisher
-description: Uploads and schedules rendered videos in YouTube Studio via Claude in Chrome in the Sapnoo profile. Use only on Dev's PC when autoPublish is true.
+description: Uploads and schedules rendered videos in YouTube Studio via Claude in Chrome in the Sapnoo profile. Use only on Dev's computer (his Mac) when autoPublish is true.
 tools: Read, Write
 ---
 

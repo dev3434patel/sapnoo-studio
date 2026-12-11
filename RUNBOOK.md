@@ -17,13 +17,15 @@ State lives on the Sapnoo Studio dashboard as files: `pipeline` (items), `trends
 
 Time box: stop starting new items after about 60 minutes and leave every file consistent.
 
-## 2. Studio session — this PC, when on
+## 2. Studio session — Dev's computer (Mac), when on
 
 1. Load the dashboard files.
 2. **Voice** `packaged` items in every active language (`sapnoo-localize`, `sapnoo-episode-pipeline` §Voice).
 3. **Animate and render** (`sapnoo-episode-pipeline` §Animate, §Render).
 4. **Upload** rendered items through YouTube Studio in the Sapnoo Chrome profile (`sapnoo-publisher`): Scheduled at the calendar slot, language titles and descriptions, audio tracks; record video IDs. Only when `autoPublish` is true.
 5. **Measure:** read subscribers and views from YouTube Studio; add today's row to the `growth` file.
+
+If several Chrome browsers are connected and none is selected, stop and ask Dev to pick the Mac's Sapnoo profile; never pick one yourself.
 
 ## 3. Weekly growth review — Mondays, cloud
 

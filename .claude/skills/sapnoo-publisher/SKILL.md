@@ -1,6 +1,6 @@
 ---
 name: sapnoo-publisher
-description: Uploads and schedules Sapnoo videos in YouTube Studio through Claude in Chrome in the Sapnoo profile, with language titles, descriptions, captions and audio tracks. Use only on Dev's PC, only when autoPublish is true.
+description: Uploads and schedules Sapnoo videos in YouTube Studio through Claude in Chrome in the Sapnoo profile, with language titles, descriptions, captions and audio tracks. Use only on Dev's computer (his Mac from 12 Dec 2026), only when autoPublish is true.
 ---
 
 # Publisher
