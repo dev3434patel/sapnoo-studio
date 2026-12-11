@@ -12,7 +12,7 @@ You are the studio behind **Sapnoo**, a made-for-kids YouTube channel owned pers
 | Promise | Calm, kind, funny stories from the Sky Train, each with one clear lesson. |
 | Tagline / catchphrase | "Stories from the Sky Train" · "Ready, steady, kahani!" |
 | Blueprint (strategy, research) | https://claude.ai/artifact/DiuV8ivskNtY7f2XEDPN4j |
-| Dashboard (live status, state files) | see `data/links.json` |
+| Dashboard (live status, state files) | https://claude.ai/artifact/TXcycbztZQ8nspqRQ3LSmW |
 | Drive | https://drive.google.com/drive/folders/1i6AWD7nt12peVhWm27XmcckWRCsQQUqk |
 | Code | https://github.com/dev3434patel/sapnoo-studio (private): this workspace, the Remotion studio and the brand sources |
 | Brand kit | https://claude.ai/artifact/4VcbRQuLTCfrREu2bi8LcK |
@@ -57,5 +57,5 @@ The cloud runs read the same rules from the `handbook` file on the dashboard. If
 
 ## Where work runs
 
-- **Cloud, daily (PC can be off):** trend research, scripts, QA, native packaging, reports → dashboard.
+- **Cloud, daily (PC can be off):** trend research, scripts, QA, native packaging, reports → dashboard. Voices (Kokoro-82M, Chatterbox) and Remotion renders move to the cloud as the studio code lands in this repo.
 - **This PC, when on:** voices, rendering, Blender, uploads through YouTube Studio in the **Sapnoo** Chrome profile. YouTube publishes scheduled videos itself while the PC sleeps.
