@@ -1,0 +1,30 @@
+# Runbook
+
+Every item moves through: `idea → scripted → qa_passed → packaged → voiced → rendered → scheduled → live`, or `blocked` with a reason.
+
+State lives on the Sapnoo Studio dashboard as files: `pipeline` (items), `trends`, `growth`, `channel`, `setup`, `runlog`, `handbook`. Each run reads the latest file, changes it, uploads the new version and points the dataset at it (never edit by hand-copying old output).
+
+## 1. Daily studio run — cloud, 02:21 IST (PC can be off)
+
+1. **Load:** handbook, channel record, pipeline, yesterday's trends.
+2. **Scout** (`sapnoo-trend-scout`): autocomplete for today's seed rotation via WebFetch; write trends rows; flag new phrases; add up to 5 scored ideas.
+3. **Plan** (`sapnoo-growth`): keep the calendar filled 14 days ahead of today or the first-upload date, whichever is later — 3 Shorts + 1 long video per day, in the target mix. Give each slot an item.
+4. **Write:** script the next 6 unscripted items in calendar order (`sapnoo-episode-pipeline` §Script). Shorts can be cut from an episode's best moment.
+5. **QA:** run `sapnoo-kids-qa` on each new script; fix, or mark `blocked` with the reason.
+6. **Package** (`sapnoo-packaging`): for each `qa_passed` item, write native title, description, hashtags and thumbnail text for every active language; mark `packaged`.
+7. **Publish to dashboard:** upload the new pipeline and trends files, update their datasets with `updated.at` and `by: "Sapnoo daily run"`, and add one row to the `runlog` file saying what changed.
+8. **Report:** only if something needs Dev (a block, a missing credential, a policy question), say so in one short message.
+
+Time box: stop starting new items after about 60 minutes and leave every file consistent.
+
+## 2. Studio session — this PC, when on
+
+1. Load the dashboard files.
+2. **Voice** `packaged` items in every active language (`sapnoo-localize`, `sapnoo-episode-pipeline` §Voice).
+3. **Animate and render** (`sapnoo-episode-pipeline` §Animate, §Render).
+4. **Upload** rendered items through YouTube Studio in the Sapnoo Chrome profile (`sapnoo-publisher`): Scheduled at the calendar slot, language titles and descriptions, audio tracks; record video IDs. Only when `autoPublish` is true.
+5. **Measure:** read subscribers and views from YouTube Studio; add today's row to the `growth` file.
+
+## 3. Weekly growth review — Mondays, cloud
+
+Compare subscribers with the sprint checkpoints; rank videos by subscribers gained per 1,000 views; shift next week's mix toward what works (`sapnoo-growth` §Weekly review). Write the decisions into the `runlog` file.

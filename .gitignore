@@ -1,0 +1,7 @@
+.env
+*.env
+renders/
+audio/raw/
+node_modules/
+__pycache__/
+*.blend1
