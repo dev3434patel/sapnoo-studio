@@ -28,7 +28,7 @@ One panel per beat: framing (wide, medium, close), characters and poses, backgro
 
 ## Voice (→ voiced)
 
-Per language, one WAV per line at 48 kHz mono, trimmed, named `<itemId>_<lang>_<beat>_<who>.wav`, made with the engine `sapnoo-localize` names for that language (Kokoro-82M by default). Stems: dialogue, music, effects. Master at –14 LUFS integrated, –1 dBTP true peak. Voice keys live only in environment variables or a local `.env`; never print them.
+Per language, one WAV per line at 48 kHz mono, trimmed, named `<itemId>_<lang>_<beat>_<who>.wav`, made with the engine `sapnoo-localize` names for that language (Kokoro-82M by default). Stems: dialogue, music, effects. Master at –14 LUFS integrated, –1 dBTP true peak. Voice keys live only in environment variables or a local `.env`; never print them. Never voice an item while its notes still flag a problem to fix before voicing.
 
 ## Animate
 

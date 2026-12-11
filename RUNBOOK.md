@@ -6,14 +6,15 @@ State lives on the Sapnoo Studio dashboard as files: `pipeline` (items), `trends
 
 ## 1. Daily studio run — cloud, 02:21 IST (PC can be off)
 
-1. **Load:** handbook, channel record, pipeline, yesterday's trends.
-2. **Scout** (`sapnoo-trend-scout`): autocomplete for today's seed rotation via WebFetch; write trends rows; flag new phrases; add up to 5 scored ideas.
-3. **Plan** (`sapnoo-growth`): keep the calendar filled 14 days ahead of today or the first-upload date, whichever is later — 3 Shorts + 1 long video per day, in the target mix. Give each slot an item.
-4. **Write:** script the next 6 unscripted items in calendar order (`sapnoo-episode-pipeline` §Script). Shorts can be cut from an episode's best moment.
-5. **QA:** run `sapnoo-kids-qa` on each new script; fix, or mark `blocked` with the reason.
-6. **Package** (`sapnoo-packaging`): for each `qa_passed` item, write native title, description, hashtags and thumbnail text for every active language; mark `packaged`.
-7. **Publish to dashboard:** upload the new pipeline and trends files, update their datasets with `updated.at` and `by: "Sapnoo daily run"`, and add one row to the `runlog` file saying what changed.
-8. **Report:** only if something needs Dev (a block, a missing credential, a policy question), say so in one short message.
+1. **Load:** handbook, channel record, pipeline, yesterday's trends, runlog.
+2. **Fix flags first:** an item whose notes flag a problem to fix before voicing (an overlap with another item, a weak beat) gets that part rewritten and goes through `sapnoo-kids-qa` again. Update its packaging wherever a title, description or thumbnail text depends on the change, then mark the flag fixed in the notes with the date.
+3. **Scout** (`sapnoo-trend-scout`): live autocomplete for today's seed rotation with curl from the shell (Dev allowed suggestqueries.google.com); WebFetch only if the shell is refused. Write trends rows; flag new phrases; add up to 5 scored ideas.
+4. **Plan** (`sapnoo-growth`): keep the calendar filled 14 days ahead of today or the first-upload date, whichever is later — 3 Shorts + 1 long video per day, in the target mix. Give each slot an item.
+5. **Write:** script the next 6 unscripted items in calendar order (`sapnoo-episode-pipeline` §Script). Shorts can be cut from an episode's best moment. If the runlog has no `Sapnoo daily run` row from the day before, that run was missed: catch up with up to 12.
+6. **QA:** run `sapnoo-kids-qa` on each new script; fix, or mark `blocked` with the reason.
+7. **Package** (`sapnoo-packaging`): for each `qa_passed` item, write native title, description, hashtags and thumbnail text for every active language; mark `packaged`.
+8. **Publish to dashboard:** upload the new pipeline and trends files, update their datasets with `updated.at` and `by: "Sapnoo daily run"`, and add one row to the `runlog` file saying what changed.
+9. **Report:** only if something needs Dev (a block, a missing credential, a policy question), say so in one short message.
 
 Time box: stop starting new items after about 60 minutes and leave every file consistent.
 
