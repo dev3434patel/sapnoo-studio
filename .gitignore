@@ -5,3 +5,4 @@ audio/raw/
 node_modules/
 __pycache__/
 *.blend1
+studio/public/shorts/
