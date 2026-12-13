@@ -1,0 +1,55 @@
+import React from 'react';
+import {Composition, Folder, Still} from 'remotion';
+import {Sting, calculateStingMetadata} from './scenes/Sting';
+import {Short, calculateShortMetadata} from './scenes/Short';
+import {Episode, calculateEpisodeMetadata} from './scenes/Episode';
+import {ModelSheet} from './scenes/ModelSheet';
+
+export const RemotionRoot: React.FC = () => {
+  return (
+    <Folder name="Sapnoo">
+      <Composition
+        id="Sting"
+        component={Sting}
+        durationInFrames={120}
+        fps={30}
+        width={1920}
+        height={1080}
+        calculateMetadata={calculateStingMetadata}
+        defaultProps={{
+          sky: 'day' as const,
+          showLine: true,
+          words: [
+            {text: 'Ready,', at: 1.0},
+            {text: 'steady,', at: 1.5},
+            {text: 'kahani!', at: 2.07},
+          ],
+          audioSrc: 'audio/sting_en.wav',
+          audioStartSec: 1.0,
+          audioVolume: 1,
+        }}
+      />
+      <Composition
+        id="Short"
+        component={Short}
+        durationInFrames={300}
+        fps={30}
+        width={1080}
+        height={1920}
+        calculateMetadata={calculateShortMetadata}
+        defaultProps={{sky: 'day' as const, durationInSeconds: 10, talkAtFrame: 60}}
+      />
+      <Composition
+        id="Episode"
+        component={Episode}
+        durationInFrames={300}
+        fps={30}
+        width={1920}
+        height={1080}
+        calculateMetadata={calculateEpisodeMetadata}
+        defaultProps={{sky: 'day' as const, durationInSeconds: 10, talkAtFrame: 60}}
+      />
+      <Still id="SapnooModelSheet" component={ModelSheet} width={1920} height={1080} />
+    </Folder>
+  );
+};

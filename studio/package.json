@@ -1,0 +1,27 @@
+{
+  "name": "sapnoo-studio-2d",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Sapnoo 2D animation studio (Remotion): Sky Train set pieces, Sapnoo rig, Sting / Short / Episode compositions.",
+  "scripts": {
+    "dev": "remotion studio src/index.ts",
+    "compositions": "remotion compositions src/index.ts",
+    "still": "remotion still src/index.ts",
+    "render": "remotion render src/index.ts",
+    "render:sting": "remotion render src/index.ts Sting ../../renders/sting_test.mp4",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@remotion/cli": "4.0.549",
+    "@remotion/fonts": "4.0.549",
+    "@remotion/media": "4.0.549",
+    "@remotion/studio": "4.0.549",
+    "react": "19.2.9",
+    "react-dom": "19.2.9",
+    "remotion": "4.0.549"
+  },
+  "devDependencies": {
+    "@types/react": "19.2.18",
+    "typescript": "5.9.3"
+  }
+}
