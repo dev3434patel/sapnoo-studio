@@ -49,13 +49,13 @@ CAST = {
         "Pip":    {"voices": {"hf_alpha": 0.6, "af_jessica": 0.4}, "speed": 1.30, "semitones": 7.0, "formant": 5.0, "tone": 2.0},
     },
     "es-419": {
-        "Nani":   {"voices": {"ef_dora": 1.0},                     "speed": 0.78, "semitones": -1.0, "formant": -0.5},
+        "Nani":   {"voices": {"ef_dora": 1.0},                     "speed": 0.62, "semitones": -1.0, "formant": -0.5},
         "Taara":  {"voices": {"if_sara": 0.6, "ef_dora": 0.4},     "speed": 0.92, "semitones": 4.5, "formant": 2.5, "tone": 2.0},
         "Sapnoo": {"voices": {"em_alex": 0.7, "af_nicole": 0.3},   "speed": 0.95, "semitones": 6.5, "formant": 4.5, "tone": -4.0},
         "Pip":    {"voices": {"ef_dora": 0.6, "af_jessica": 0.4},  "speed": 1.30, "semitones": 7.0, "formant": 5.0, "tone": 2.0},
     },
     "pt-BR": {
-        "Nani":   {"voices": {"pf_dora": 1.0},                     "speed": 0.78, "semitones": -1.0, "formant": -0.5},
+        "Nani":   {"voices": {"pf_dora": 1.0},                     "speed": 0.62, "semitones": -1.0, "formant": -0.5},
         "Taara":  {"voices": {"if_sara": 0.6, "pf_dora": 0.4},     "speed": 0.94, "semitones": 3.5, "formant": 2.5, "tone": 2.0},
         "Sapnoo": {"voices": {"pm_alex": 0.7, "af_nicole": 0.3},   "speed": 0.95, "semitones": 6.0, "formant": 4.5, "tone": -4.0},
         "Pip":    {"voices": {"pf_dora": 0.6, "af_jessica": 0.4},  "speed": 1.30, "semitones": 7.0, "formant": 5.0, "tone": 2.0},

@@ -24,7 +24,7 @@ They live in the repo and every thread gets them from its clone:
 |---|---|---|
 | claude.ai → Settings → Capabilities → Allowed domains | `suggestqueries.google.com`, `huggingface.co`, `api.elevenlabs.io` (already on); add `cas-server.xethub.hf.co` | Live YouTube search trends; voice models (the last one unblocks the Chatterbox voices for id, ar and de) |
 | claude.ai → Settings → Capabilities | Memory on | The project keeps its own memory |
-| Mac: Claude desktop app → Settings → Code → **Let your phone and claude.ai start sessions here** | Turn on, add folder `~/Developer/SapnooStudio`, and turn on **Keep this computer awake for Remote Control** | Threads that render, voice or upload on the Mac |
+| Mac: Claude desktop app → Settings → Code → **Let your phone and claude.ai start sessions here** | Turn on, add folder `/Volumes/ssd12/SapnooStudio`, and turn on **Keep this computer awake for Remote Control** | Threads that render, voice or upload on the Mac |
 | Mac: Claude desktop app → Settings → Computer use | On | Picking large video files in the macOS file dialog when uploading |
 | Mac: Chrome signed in to the Sapnoo channel | Claude in Chrome installed (device `f1b4c93e-61a1-461b-9f49-7b66028fd9d5`) | All YouTube Studio work |
 | GitHub | Claude GitHub App on `dev3434patel/sapnoo-studio` | Threads clone and push |

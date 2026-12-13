@@ -5,7 +5,7 @@
 // 0.7–1.0 s  The story carriage's upper door slides open.
 // 0.9–1.4 s  Sapnoo pops up behind the closed half-door (safely inside) and
 //            rests his paws on the sill.
-// 1.0–2.8 s  "Ready, steady, kahani!" — trunk wiggles on each syllable; on
+// 1.0–2.7 s  "Ready, steady, kahani!" — trunk wiggles on each syllable; on
 //            "kahani!" he lifts his trunk and trumpets and a small sparkle
 //            burst drifts out of the trunk.
 // 2.8–4.0 s  Calm settle: trunk lowers, a blink, gentle breathing.
@@ -32,7 +32,7 @@ export type StingProps = {
   words: TimedWord[];
   /** file in public/, played only if it exists when the video is bundled */
   audioSrc: string;
-  /** where the WAV starts, in seconds (a trimmed line WAV lands at 1.0 s) */
+  /** where the WAV starts, in seconds (the full sting mix from make_sting.py starts at 0) */
   audioStartSec: number;
   audioVolume: number;
   /** resolved by calculateMetadata; do not set by hand */
@@ -96,27 +96,28 @@ export const Sting: React.FC<StingProps> = ({sky, showLine, words, audioSrc, aud
 
   const trunkUp =
     frame < 88
-      ? tween(frame, [60, 70], [0, 1], EASE.pop)
+      ? tween(frame, [57, 67], [0, 1], EASE.pop)
       : tween(frame, [88, 106], [1, 0.08], EASE.calm);
-  const crouch = -0.4 * bump(frame, 54, 63);
-  const trumpetStretch = 0.45 * bump(frame, 61, 76);
+  const crouch = -0.4 * bump(frame, 51, 60);
+  const trumpetStretch = 0.45 * bump(frame, 58, 73);
   const breathe = frame > 84 ? 0.12 * Math.sin(((frame - 84) / fps) * Math.PI * 1.1) : 0;
 
   const talk = syllableTalk(frame, [
-    [30, 36, 0.9], // Rea-
-    [36, 41, 0.75], // -dy,
-    [45, 51, 0.9], // stea-
-    [51, 56, 0.75], // -dy,
-    [62, 67, 0.7], // ka-
-    [67, 72, 0.8], // -ha-
-    [72, 84, 1], // -ni!
+    // syllables timed to sting_en.wav (make_sting.py prints the word onsets)
+    [31, 37, 0.9], // Rea-
+    [37, 42, 0.75], // -dy,
+    [48, 53, 0.9], // stea-
+    [53, 57, 0.75], // -dy,
+    [58, 62, 0.7], // ka-
+    [62, 67, 0.8], // -ha-
+    [67, 80, 1], // -ni!
   ]);
 
   const pose: SapnooPose = {
     bounce: Math.max(-1, Math.min(1, vel * 5.5)) + crouch + trumpetStretch + breathe,
     earFlap:
       Math.max(-1, Math.min(1, -velLag * 7)) +
-      0.75 * bump(frame, 62, 96) +
+      0.75 * bump(frame, 59, 93) +
       0.25 * bump(frame, 40, 52),
     trunkUp,
     talk,
@@ -139,7 +140,7 @@ export const Sting: React.FC<StingProps> = ({sky, showLine, words, audioSrc, aud
   };
 
   // sparkle burst from the trunk tip at the top of the trumpet
-  const burstFrame = 67;
+  const burstFrame = 64;
   const tip = sapnooTrunkTip(placement, {...pose, trunkUp: 1, talk: 0});
 
   // chimney puffs live in world space and trail behind the moving train
@@ -191,7 +192,7 @@ export const Sting: React.FC<StingProps> = ({sky, showLine, words, audioSrc, aud
 
         <CloudFloor kind={sky} width={W} height={H} top={1048} gap={34} size={0.72} camX={camX} t={t} />
 
-        <TootLines x={tip.x} y={tip.y} frame={frame} start={63} />
+        <TootLines x={tip.x} y={tip.y} frame={frame} start={60} />
         <SparkleBurst x={tip.x} y={tip.y - 10} age={frame - burstFrame} radius={250} size={30} life={38} strokePx={3} />
       </svg>
 

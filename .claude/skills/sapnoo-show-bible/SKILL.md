@@ -22,7 +22,7 @@ The Sky Train glides over fields, cities, seas and stars. Each carriage door ope
 
 - Flat 2D with soft shading and rounded shapes; outlines #1E1A2B, 3–4 px at 1080p, thicker on the outside of shapes.
 - Skies: day #BFE3F7 → #FFF6E5 · dusk #FFB38A → #7C6BC4 · night #1D2147 with stars #FFE9A8.
-- Type, titles only: Baloo 2 (Latin, Devanagari), Baloo Bhai 2 (Gujarati), Noto Sans for other scripts. No on-screen text in toddler content beyond the numbers or letters being taught.
+- Type, titles only: Baloo 2 (Latin, Devanagari), Baloo Bhai 2 (Gujarati), Noto Sans for other scripts. No on-screen text in toddler content beyond the numbers or letters being taught, except burned-in captions on Shorts (Dev's choice, 13 Dec 2026: parents often watch muted), kept above the cast and inside the safe frame.
 - Safe frame: faces and text inside the centre 80%. Shorts keep the bottom 20% and right 15% clear of YouTube's buttons.
 
 ## Voices and sound
