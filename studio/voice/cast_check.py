@@ -69,7 +69,8 @@ def measure(y, sr, text, ph):
     f0 = f0[voiced & ~np.isnan(f0)] if f0 is not None else np.array([])
     med = float(np.median(f0)) if len(f0) else float("nan")
     cent = float(np.median(librosa.feature.spectral_centroid(y=y, sr=sr)))
-    words = len(re.findall(r"\w+", text))
+    # split on whitespace: \w drops Devanagari vowel signs and viramas and would split Hindi words
+    words = sum(1 for w in text.split() if any(c.isalnum() for c in w))
     syll = len(VOWELS.findall(ph))
     # longest internal gap: frames 35 dB below peak RMS
     rms = librosa.feature.rms(y=y, frame_length=1024, hop_length=256)[0]
