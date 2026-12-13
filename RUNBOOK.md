@@ -2,7 +2,7 @@
 
 Every item moves through: `idea → scripted → qa_passed → packaged → voiced → rendered → scheduled → live`, or `blocked` with a reason.
 
-State lives on the Sapnoo Studio dashboard as files: `pipeline` (items), `trends`, `growth`, `channel`, `setup`, `runlog`, `handbook`. Each run reads the latest file, changes it, uploads the new version and points the dataset at it (never edit by hand-copying old output).
+State lives on the Sapnoo Studio dashboard as files: `pipeline` (items), `trends`, `growth`, `channel`, `setup`, `runlog`, `handbook`. Dev's holds (the Hold button) live in `data/studio/holds/<itemId>`, shown by the `holds` dataset; runs read them and never write or delete them. Each run reads the latest file, changes it, uploads the new version and points the dataset at it (never edit by hand-copying old output).
 
 ## 1. Daily studio run — cloud, 02:21 IST (PC can be off)
 
@@ -20,10 +20,10 @@ Time box: stop starting new items after about 60 minutes and leave every file co
 
 ## 2. Studio session — Dev's computer (Mac), when on
 
-1. Load the dashboard files.
+1. Load the dashboard files, and the holds Dev set with the dashboard's Hold button: `db_list` on `data/studio/holds` (one document per item id, `{held, at, by}`; a missing document means not held). Any held item that is already `scheduled` on YouTube: set it to **Private** in Studio first and add a runlog row saying so.
 2. **Voice** `packaged` items in every active language (`sapnoo-localize`, `sapnoo-episode-pipeline` §Voice).
 3. **Animate and render** (`sapnoo-episode-pipeline` §Animate, §Render).
-4. **Upload** rendered items through YouTube Studio in the Sapnoo Chrome profile (`sapnoo-publisher`): Scheduled at the calendar slot, language titles and descriptions, audio tracks; record video IDs. Only when `autoPublish` is true.
+4. **Upload** rendered items through YouTube Studio in the Sapnoo Chrome profile (`sapnoo-publisher`): Scheduled at the calendar slot, language titles and descriptions, audio tracks; record video IDs. Only when `autoPublish` is true, and never for an item whose hold has `held: true`.
 5. **Measure:** read subscribers and views from YouTube Studio; add today's row to the `growth` file.
 
 **Which Chrome:** on 13 Dec 2026 Dev chose one Chrome on the Mac for all YouTube work: Claude in Chrome device `f1b4c93e-61a1-461b-9f49-7b66028fd9d5` (the same value is the `youtubeBrowser` row of the channel settings). Select that device; display names such as "Browser 3" change between sessions, the id doesn't. Before any YouTube action, check that YouTube Studio opens channel `UCvFi9mjy-DGQh0ygnpsdgLg`. If that device isn't connected, or it shows another account, stop and ask Dev; never pick another browser yourself.

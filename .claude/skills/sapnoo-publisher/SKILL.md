@@ -9,6 +9,8 @@ description: Uploads and schedules Sapnoo videos in YouTube Studio through Claud
 
 - Item is `rendered`, its QA result is `pass`, and packaging exists for every active language.
 - The channel record has `autoPublish: true`, set by Dev. Otherwise stop and leave the item `rendered`.
+- **Not held.** Read `data/studio/holds/<itemId>` on the dashboard with `db_get` right before uploading. If it exists with `held: true`, don't upload; leave the item `rendered`. Holds are Dev's veto and win over everything else here.
+- At the start of every publishing session, list `data/studio/holds`: for every held item that is already scheduled, open it in Studio and set Visibility to **Private**, then note it in the runlog. Never delete hold documents.
 - Browser: the Chrome Dev chose for all YouTube work, named in RUNBOOK section 2 and in the channel settings row `youtubeBrowser`. Select it by its device id and check that Studio opens the Sapnoo channel. If it isn't connected or shows another account, stop and report; never choose another one yourself.
 
 ## Steps
