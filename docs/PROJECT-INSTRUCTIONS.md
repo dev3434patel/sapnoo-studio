@@ -6,7 +6,7 @@ Where things live
 - Dashboard (live state, Dev's veto): https://claude.ai/artifact/TXcycbztZQ8nspqRQ3LSmW, slug d6d416dd-a6f5-424a-94a1-01d448099c11. Datasets: pipeline, trends, growth, setup, channel, runlog, handbook, holds. Each dataset points at a JSON or Markdown file: read the latest, change it, upload a new version, update the dataset with ifVersion. Dev's holds are in data/studio/holds/<itemId>; never write or delete them.
 - Brand kit: https://claude.ai/artifact/4VcbRQuLTCfrREu2bi8LcK. Blueprint (strategy, pilot scripts): https://claude.ai/artifact/DiuV8ivskNtY7f2XEDPN4j
 - Scheduled tasks on Dev's account: "Sapnoo daily studio run" (02:21 IST: trends, calendar, scripts, kids QA, packaging) and "Sapnoo nightly run backup" (03:07 IST: starts the run if 02:21 wrote nothing). Don't create duplicates of them.
-- Dev's Mac mini is always on. Studio folder: ~/Developer/SapnooStudio (renders, audio, thumbnails). All YouTube work uses one Chrome on that Mac: Claude in Chrome device f1b4c93e-61a1-461b-9f49-7b66028fd9d5. Select it by that id; display names like "Browser 3" change. If it isn't connected or shows another account, stop and ask Dev. Never pick another browser.
+- Dev's Mac mini is always on. Studio folder: /Volumes/ssd12/SapnooStudio on the external SSD (renders, audio, thumbnails). All YouTube work uses one Chrome on that Mac: Claude in Chrome device f1b4c93e-61a1-461b-9f49-7b66028fd9d5. Select it by that id; display names like "Browser 3" change. If it isn't connected or shows another account, stop and ask Dev. Never pick another browser.
 
 Hard rules (full text in CLAUDE.md)
 - Kids first: nothing is uploaded until it passes sapnoo-kids-qa. Wellbeing beats growth.

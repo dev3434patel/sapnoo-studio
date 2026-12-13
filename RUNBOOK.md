@@ -28,7 +28,7 @@ Time box: stop starting new items after about 60 minutes and leave every file co
 
 **Which Chrome:** on 13 Dec 2026 Dev chose one Chrome on the Mac for all YouTube work: Claude in Chrome device `f1b4c93e-61a1-461b-9f49-7b66028fd9d5` (the same value is the `youtubeBrowser` row of the channel settings). Select that device; display names such as "Browser 3" change between sessions, the id doesn't. Before any YouTube action, check that YouTube Studio opens channel `UCvFi9mjy-DGQh0ygnpsdgLg`. If that device isn't connected, or it shows another account, stop and ask Dev; never pick another browser yourself.
 
-**Where files go:** the Mac's studio folder is `~/Developer/SapnooStudio` (`renders/`, `audio/`, `thumbnails/`). It must be connected to the session before files can be written there.
+**Where files go:** the Mac's studio folder is `/Volumes/ssd12/SapnooStudio` on the external SSD ssd12; if the drive isn't mounted, stop and ask Dev (`renders/`, `audio/`, `thumbnails/`). It must be connected to the session before files can be written there.
 
 ## 3. Weekly growth review — Mondays, cloud
 

@@ -7,7 +7,7 @@ The cloud studio keeps running whatever computer Dev uses. The Mac mini is neede
 | | |
 |---|---|
 | Computer | Dev's Mac mini (Apple silicon), linked through the Claude desktop app |
-| Studio folder | `~/Developer/SapnooStudio`: this repo's working files, plus `renders/`, `audio/`, `thumbnails/` |
+| Studio folder | `/Volumes/ssd12/SapnooStudio` (external SSD ssd12): this repo's working files, plus `renders/`, `audio/`, `thumbnails/` |
 | Chrome for YouTube | The Chrome Dev chose on 13 Dec 2026, signed in to the Sapnoo channel. Its Claude in Chrome device id is in RUNBOOK section 2 |
 
 ## If it ever has to be redone
