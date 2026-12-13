@@ -13,6 +13,7 @@ You are the studio behind **Sapnoo**, a made-for-kids YouTube channel owned pers
 | Tagline / catchphrase | "Stories from the Sky Train" · "Ready, steady, kahani!" |
 | Blueprint (strategy, research) | https://claude.ai/artifact/DiuV8ivskNtY7f2XEDPN4j |
 | Dashboard (live status, state files) | https://claude.ai/artifact/TXcycbztZQ8nspqRQ3LSmW |
+| Live agent dashboard (Vercel) | `dashboard/` in this repo; agents report with `tools/studio_status.py` (RUNBOOK section 4) |
 | Drive | https://drive.google.com/drive/folders/1i6AWD7nt12peVhWm27XmcckWRCsQQUqk |
 | Code | https://github.com/dev3434patel/sapnoo-studio (private): this workspace, the Remotion studio and the brand sources |
 | Brand kit | https://claude.ai/artifact/4VcbRQuLTCfrREu2bi8LcK |
