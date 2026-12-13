@@ -144,7 +144,8 @@ function mergeAgent(prev: AgentState | undefined, r: AgentReport, now: string): 
   const wasRunning = prev?.status === "running";
   if (r.status === "running" && (!wasRunning || r.task !== prev?.task)) next.startedAt = now;
   if (r.status === "running" && r.progress === undefined && r.task !== prev?.task) delete next.progress;
-  if ((r.status === "done" || r.status === "idle") && wasRunning) next.lastFinishedAt = now;
+  // A run may report only "done" (no "running" first); that still counts as a finished run.
+  if (r.status === "done" || (r.status === "idle" && wasRunning)) next.lastFinishedAt = now;
   if (r.status === "error") next.lastErrorAt = now;
   if (r.status !== "error" && r.error === undefined) delete next.error;
   if (r.status !== "running") {

@@ -43,7 +43,8 @@ export function agentViews(agents: Record<string, AgentState>, now: number): Age
 
   return defs.map((def) => {
     const st = agents[def.id];
-    const lastRun = Math.max(ms(st?.startedAt), ms(st?.lastFinishedAt)) || null;
+    const stamps = [ms(st?.startedAt), ms(st?.lastFinishedAt)].filter(Number.isFinite);
+    const lastRun = stamps.length ? Math.max(...stamps) : null;
     const prev = previousRun(def.schedule, now);
     const reported = st?.nextRunAt ? ms(st.nextRunAt) : NaN;
     const next = Number.isFinite(reported) && reported > now ? reported : nextRun(def.schedule, now);

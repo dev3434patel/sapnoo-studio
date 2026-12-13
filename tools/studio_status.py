@@ -39,6 +39,7 @@ import os
 import re
 import subprocess
 import sys
+import threading
 import urllib.error
 import urllib.request
 from datetime import datetime, timedelta, timezone
@@ -51,6 +52,7 @@ AGENT_STATES = ["idle", "running", "waiting", "error", "done"]
 TYPES = ["short", "episode", "song", "compilation"]
 ID_RE = re.compile(r"^[A-Za-z0-9._:-]{1,64}$")
 VIDEO_RE = re.compile(r"^[A-Za-z0-9_-]{11}$")
+HEARTBEAT_S = float(os.environ.get("SAPNOO_HEARTBEAT_SECONDS", "300"))  # dashboard flags silence after 15 min
 
 
 class Fail(Exception):
@@ -284,11 +286,21 @@ def main(argv: list[str]) -> int:
                 post({"agent": agent_payload(a)}, False)
                 return 127
             assert proc.stderr is not None
+            # Keep reporting while the command runs (even if it prints nothing),
+            # so the dashboard doesn't flag a long render as "No signal".
+            stop = threading.Event()
+
+            def heartbeat() -> None:
+                while not stop.wait(HEARTBEAT_S):
+                    post({"agent": agent_payload(a)}, False)
+
+            threading.Thread(target=heartbeat, daemon=True).start()
             for line in proc.stderr:  # stream so long renders still show their output
                 sys.stderr.write(line)
                 if line.strip():
                     last = line.strip()
             code = proc.wait()
+            stop.set()
             a.progress = None
             if code == 0:
                 a.status = "done"
