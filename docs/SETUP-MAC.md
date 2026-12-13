@@ -27,8 +27,6 @@ brew install --cask blender
 
 Blender: use the 5.2 LTS build to match the studio. Rhubarb Lip Sync: the macOS zip from github.com/DanielSWolf/rhubarb-lip-sync/releases, then allow it in System Settings → Privacy & Security on first run.
 
-## Tidy the office laptop
+## Office laptop
 
-- Chrome: sign out of the Sapnoo profile, or remove that profile.
-- Remove Claude in Chrome from that profile.
-- Claude desktop app: remove the connected Videos folder. Everything is safe in GitHub and on the dashboard.
+Dev decided on 13 Dec 2026 to stay signed in there. YouTube work always uses the Mac's chosen Chrome (RUNBOOK section 2), never the laptop's.
