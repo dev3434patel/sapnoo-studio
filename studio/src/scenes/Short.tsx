@@ -23,7 +23,7 @@ import {Caption} from '../set/Caption';
 loadTitleFont();
 
 export type Who = 'Sapnoo' | 'Taara' | 'Nani' | 'Pip';
-/** a small piece of acting a line can carry, timed to the line's start */
+/** a small piece of acting a line can carry, timed to the line's start (trumpet: Sapnoo, flap: Pip) */
 export type Action = 'none' | 'hop' | 'wave' | 'flap' | 'trumpet' | 'surprise' | 'nod' | 'sparkle';
 
 export type ShortLine = {
@@ -36,6 +36,8 @@ export type ShortLine = {
   /** loudness envelope, 0…1 at 30 values a second, for the mouth */
   env?: number[];
   action?: Action;
+  /** camera for this beat, from the script's visual: wide, medium (default) or close on the speaker */
+  shot?: 'wide' | 'medium' | 'close';
 };
 
 export type ShortProps = {
@@ -83,6 +85,9 @@ const SLOTS: Record<number, number[]> = {
 const SCALE: Record<Who, number> = {Nani: 0.52, Taara: 0.46, Sapnoo: 0.4, Pip: 0.28};
 const ORDER: Who[] = ['Nani', 'Taara', 'Sapnoo', 'Pip'];
 
+/** the line that started most recently (holds its shot through the gap after it) */
+const lastStarted = (lines: ShortLine[], t: number) => [...lines].reverse().find((l) => t >= l.startSec);
+
 const envAt = (line: ShortLine, t: number) => {
   const local = t - line.startSec;
   if (local < 0 || local > line.durSec) return 0;
@@ -115,7 +120,10 @@ export const Short: React.FC<ShortProps> = ({sky, cast, lines, captions, bed, be
     const talk = Math.min(1, mine.reduce((acc, l) => acc + envAt(l, t), 0)) * loopW;
     // acting from each line's action, over its first second
     let hop = 0, wave = 0, flap = 0, trumpet = 0, surprise = 0, nod = 0;
-    for (const l of mine) {
+    // trumpet is always Sapnoo's and flap always Pip's, whoever speaks the line
+    const actor = (l: ShortLine) =>
+      l.action === 'trumpet' && cast.includes('Sapnoo') ? 'Sapnoo' : l.action === 'flap' && cast.includes('Pip') ? 'Pip' : l.who;
+    for (const l of lines.filter((x) => actor(x) === who)) {
       const f0 = Math.round(l.startSec * fps);
       const a = l.action ?? 'none';
       if (a === 'hop') hop += bump(frame, f0, f0 + 14);
@@ -159,12 +167,39 @@ export const Short: React.FC<ShortProps> = ({sky, cast, lines, captions, bed, be
     }
   });
 
+  // camera: each beat's shot eases in over 12 frames, framed on that beat's speaker
+  const camAt = (l: ShortLine | undefined) => {
+    const z = !l || l.shot === 'wide' ? 1 : l.shot === 'close' ? 1.55 : 1.2;
+    const cx = l ? slotOf(l.who) : 540;
+    const cy = l ? GROUND - (l.who === 'Pip' ? 220 : 430) : 1200;
+    return {z, cx, cy};
+  };
+  const idx = lines.findIndex((l) => l === lastStarted(lines, t));
+  const first = camAt(lines[0]);
+  const cur = idx >= 0 ? camAt(lines[idx]) : first;
+  const prev = idx > 0 ? camAt(lines[idx - 1]) : first;
+  const f0 = idx >= 0 ? Math.round(lines[idx].startSec * fps) : 0;
+  const k = tween(frame, [f0, f0 + 12], [0, 1], EASE.calm);
+  // the loop: in the last 20 frames the camera returns to the first shot
+  const blend = (key: 'z' | 'cx' | 'cy') => {
+    const v = prev[key] + (cur[key] - prev[key]) * k;
+    return v * loopW + first[key] * (1 - loopW);
+  };
+  const z = blend('z');
+  const cx = blend('cx');
+  const cy = blend('cy');
+  // keep the frame filled: clamp the zoom centre so no edge shows
+  const ox = Math.min(0, Math.max(1080 - 1080 * z, 540 - cx * z));
+  const oy = Math.min(0, Math.max(1920 - 1920 * z, 960 - cy * z));
+
   return (
     <AbsoluteFill style={{backgroundColor: SKIES[sky].top}}>
-      <SkyWorld kind={sky} layout={LAYOUT} t={t} frame={frame} fps={fps}>
-        {pieces}
-        {sparkles}
-      </SkyWorld>
+      <AbsoluteFill style={{transform: `translate(${ox.toFixed(1)}px, ${oy.toFixed(1)}px) scale(${z.toFixed(4)})`, transformOrigin: '0 0'}}>
+        <SkyWorld kind={sky} layout={LAYOUT} t={t} frame={frame} fps={fps}>
+          {pieces}
+          {sparkles}
+        </SkyWorld>
+      </AbsoluteFill>
       {captions && active ? <Caption key={active.startSec} text={active.text} frame={frame - Math.round(active.startSec * fps)} centerY={300} maxWidth={860} /> : null}
       {lines.map((l) =>
         l.audio ? (

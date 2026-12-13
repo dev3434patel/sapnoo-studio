@@ -27,7 +27,7 @@ export const Caption: React.FC<{text: string; frame: number; centerY: number; ma
         fontFamily: TITLE_FONT,
         fontWeight: 800,
         fontSize,
-        lineHeight: 1.12,
+        lineHeight: 1.3,
         letterSpacing: fontSize * 0.02,
         color: CREAM,
         WebkitTextStroke: `${Math.round(fontSize * 0.1)}px ${INK}`,
@@ -35,7 +35,18 @@ export const Caption: React.FC<{text: string; frame: number; centerY: number; ma
         textShadow: `0 ${Math.round(fontSize * 0.07)}px 0 ${INK}`,
       }}
     >
-      {text}
+      <span
+        style={{
+          display: 'inline',
+          padding: `${Math.round(fontSize * 0.08)}px ${Math.round(fontSize * 0.3)}px`,
+          borderRadius: fontSize * 0.4,
+          backgroundColor: 'rgba(30, 26, 43, 0.28)',
+          boxDecorationBreak: 'clone',
+          WebkitBoxDecorationBreak: 'clone',
+        }}
+      >
+        {text}
+      </span>
     </div>
   );
 };

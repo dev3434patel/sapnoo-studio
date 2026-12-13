@@ -29,6 +29,15 @@ TAIL = 1.0  # after the last line, before the loop point
 ACTIONS = {"hop", "wave", "flap", "trumpet", "surprise", "nod", "sparkle"}
 
 
+def shot_of(visual):
+    v = (visual or "").lower()
+    if v.startswith("close") or "close-up" in v[:20]:
+        return "close"
+    if v.startswith("wide") or "wide shot" in v:
+        return "wide"
+    return "medium"
+
+
 def envelope(y, sr, fps=30):
     hop = sr // fps
     e = np.array([np.sqrt(np.mean(y[i:i + hop] ** 2)) for i in range(0, len(y), hop)])
@@ -87,12 +96,15 @@ def main():
         y, sr = sf.read(os.path.join(pub, name), dtype="float32")
         dur = len(y) / sr
         action = beat.get("action") if beat.get("action") in ACTIONS else ("flap" if who == "Pip" else "none")
+        # keep the writer's pacing: a line starts at its beat time, or after the previous line
+        t = max(t, LEAD + float(beat.get("t", 0)))
         lines.append({"who": who, "text": ln["text"], "startSec": round(t, 3), "durSec": round(dur, 3),
-                      "audio": f"{rel}/{name}", "env": envelope(y, sr), "action": action})
+                      "audio": f"{rel}/{name}", "env": envelope(y, sr), "action": action,
+                      "shot": shot_of(beat.get("visual", ""))})
         if who not in cast:
             cast.append(who)
         t += dur + GAP
-    total = round(t - GAP + TAIL, 2)
+    total = round(max(t - GAP + TAIL, float(sc.get("durationSec", 0))), 2)
     if total > 60:
         sys.exit(f"{item}: {total}s is over the 60 s Shorts limit; trim the script")
     sf.write(os.path.join(pub, "bed.wav"), music_bed(total), SR, subtype="PCM_16")
@@ -115,10 +127,10 @@ def main():
         if os.path.exists("/opt/pw-browsers/chromium"):
             cmd.append("--browser-executable=/opt/pw-browsers/chromium")
         subprocess.run(cmd, cwd=STUDIO, check=True)
-        p = subprocess.run(["ffmpeg", "-hide_banner", "-i", raw, "-af", "loudnorm=I=-14:TP=-1:LRA=11:print_format=json",
+        p = subprocess.run(["ffmpeg", "-hide_banner", "-i", raw, "-af", "loudnorm=I=-14:TP=-1.5:LRA=11:print_format=json",
                             "-f", "null", "-"], capture_output=True, text=True)
         m = json.loads(p.stderr[p.stderr.rindex("{"):])
-        af = ("loudnorm=I=-14:TP=-1:LRA=11:linear=true:"
+        af = ("loudnorm=I=-14:TP=-1.5:LRA=11:linear=true:"
               f"measured_I={m['input_i']}:measured_TP={m['input_tp']}:measured_LRA={m['input_lra']}:"
               f"measured_thresh={m['input_thresh']}:offset={m['target_offset']},aresample=48000")
         subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", raw, "-c:v", "libx264", "-profile:v", "high", "-crf", "18", "-pix_fmt", "yuv420p",
