@@ -20,12 +20,12 @@ export const RemotionRoot: React.FC = () => {
           sky: 'day' as const,
           showLine: true,
           words: [
-            {text: 'Ready,', at: 1.0},
-            {text: 'steady,', at: 1.5},
-            {text: 'kahani!', at: 2.07},
+            {text: 'Ready,', at: 1.03},
+            {text: 'steady,', at: 1.59},
+            {text: 'kahani!', at: 1.92},
           ],
           audioSrc: 'audio/sting_en.wav',
-          audioStartSec: 1.0,
+          audioStartSec: 0,
           audioVolume: 1,
         }}
       />
