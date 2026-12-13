@@ -58,4 +58,4 @@ The cloud runs read the same rules from the `handbook` file on the dashboard. If
 ## Where work runs
 
 - **Cloud, daily (PC can be off):** trend research, scripts, QA, native packaging, reports → dashboard. Voices (Kokoro-82M, Chatterbox) and Remotion renders move to the cloud as the studio code lands in this repo.
-- **Dev's computer, when on:** uploads through YouTube Studio in the **Sapnoo** Chrome profile, plus local rendering and Blender when useful. From 12 Dec 2026 that computer is Dev's home **Mac** (before it, an office Windows laptop). YouTube publishes scheduled videos itself while the computer sleeps.
+- **Dev's computer, when on:** uploads through YouTube Studio in the **Sapnoo** Chrome profile, plus local rendering and Blender when useful. Since 13 Dec 2026 that computer is Dev's home **Mac mini** (before it, an office Windows laptop); its studio folder is `~/Developer/SapnooStudio`, and the Chrome Dev chose for all YouTube work is named in RUNBOOK section 2. YouTube publishes scheduled videos itself while the computer sleeps.

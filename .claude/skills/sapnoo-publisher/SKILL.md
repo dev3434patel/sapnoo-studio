@@ -9,7 +9,7 @@ description: Uploads and schedules Sapnoo videos in YouTube Studio through Claud
 
 - Item is `rendered`, its QA result is `pass`, and packaging exists for every active language.
 - The channel record has `autoPublish: true`, set by Dev. Otherwise stop and leave the item `rendered`.
-- Browser: the Chrome profile signed in as Sapnoo Studio. If several browsers are connected and none is selected, stop and report; never choose one yourself.
+- Browser: the Chrome Dev chose for all YouTube work, named in RUNBOOK section 2 and in the channel settings row `youtubeBrowser`. Select it by its device id and check that Studio opens the Sapnoo channel. If it isn't connected or shows another account, stop and report; never choose another one yourself.
 
 ## Steps
 

@@ -26,7 +26,9 @@ Time box: stop starting new items after about 60 minutes and leave every file co
 4. **Upload** rendered items through YouTube Studio in the Sapnoo Chrome profile (`sapnoo-publisher`): Scheduled at the calendar slot, language titles and descriptions, audio tracks; record video IDs. Only when `autoPublish` is true.
 5. **Measure:** read subscribers and views from YouTube Studio; add today's row to the `growth` file.
 
-If several Chrome browsers are connected and none is selected, stop and ask Dev to pick the Mac's Sapnoo profile; never pick one yourself.
+**Which Chrome:** on 13 Dec 2026 Dev chose one Chrome on the Mac for all YouTube work: Claude in Chrome device `f1b4c93e-61a1-461b-9f49-7b66028fd9d5` (the same value is the `youtubeBrowser` row of the channel settings). Select that device; display names such as "Browser 3" change between sessions, the id doesn't. Before any YouTube action, check that YouTube Studio opens channel `UCvFi9mjy-DGQh0ygnpsdgLg`. If that device isn't connected, or it shows another account, stop and ask Dev; never pick another browser yourself.
+
+**Where files go:** the Mac's studio folder is `~/Developer/SapnooStudio` (`renders/`, `audio/`, `thumbnails/`). It must be connected to the session before files can be written there.
 
 ## 3. Weekly growth review — Mondays, cloud
 
