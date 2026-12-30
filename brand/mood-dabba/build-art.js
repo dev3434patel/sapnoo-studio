@@ -1,3 +1,4 @@
+// Needs playwright, and: npm i @fontsource/baloo-2 (run from the folder that holds node_modules)
 const fs=require('fs');const {chromium}=require('playwright');
 const F='node_modules/@fontsource/baloo-2/files/';
 const b=n=>fs.readFileSync(F+n).toString('base64');
@@ -23,10 +24,7 @@ ${tin(700,720,185)}<text x="925" y="735" font-size="205" fill="#fff" textLength=
 <text x="932" y="838" font-size="78"><tspan fill="#FFC933">Hasi.</tspan><tspan fill="#FF8078" dx="22">Himmat.</tspan><tspan fill="#4FDDA6" dx="22">Dum.</tspan><tspan fill="#7FC0FF" dx="22">Kahani.</tspan></text>`);
 const word=svg(1500,420,`<rect width="1500" height="420" fill="${C.jamun}"/>${tin(210,210,170)}<text x="420" y="282" font-size="205" fill="#fff" textLength="1020" lengthAdjust="spacingAndGlyphs">Mood Dabba</text>`);
 (async()=>{const br=await chromium.launch();const p=await br.newPage();
-const shot=async(n,s,w,h,t)=>{await p.setViewportSize({width:w,height:h});await p.setContent(`<style>${css}</style>${s}`);await p.evaluate(()=>document.fonts.ready);await p.screenshot({path:'out/'+n,omitBackground:!!t})};
+const shot=async(n,s,w,h,t)=>{await p.setViewportSize({width:w,height:h});await p.setContent(`<style>${css}</style>${s}`);await p.evaluate(()=>document.fonts.ready);await p.screenshot({path:__dirname+'/'+n,omitBackground:!!t})};
 await shot('mood-dabba-logo-800.png',logo,800,800);await shot('mood-dabba-watermark-300.png',mark,300,300,1);await shot('mood-dabba-banner-2560x1440.png',banner,2560,1440);await shot('mood-dabba-wordmark-1500x420.png',word,1500,420);
 for(const k of ['hasi','himmat','dum','kahani'])await shot(`mood-${k}-400.png`,svg(400,400,bowl(k,200,196,190)),400,400,1);
-// contact sheet incl. safe area + small sizes
-const u=n=>'data:image/png;base64,'+fs.readFileSync('out/'+n).toString('base64');
-await shot('../check.png',`<div style="position:relative;width:1280px;height:720px;background:url(${u('mood-dabba-banner-2560x1440.png')}) 0/100%"><i style="position:absolute;left:254px;top:254px;width:772px;height:212px;outline:2px solid lime"></i></div><div style="display:flex;gap:20px;align-items:center;padding:12px">${[260,98,48,32].map(s=>`<img src="${u('mood-dabba-logo-800.png')}" width=${s} style="border-radius:50%">`).join('')}</div>`,1280,1010);
 await br.close()})();

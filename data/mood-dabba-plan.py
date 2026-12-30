@@ -1,4 +1,5 @@
-import json,datetime as D
+import datetime as D
+from pathlib import Path
 from openpyxl import Workbook
 from openpyxl.styles import Font,PatternFill,Alignment
 from openpyxl.utils import get_column_letter as L
@@ -116,5 +117,4 @@ for s in (v,z):
     for c in range(1,9):s.column_dimensions[L(c)].width=30
     for r in s.iter_rows(min_row=2):
         for c in r:c.alignment=Alignment(wrap_text=True,vertical='top')
-wb.save('out/mood-dabba-year-calendar.xlsx')
-json.dump(dict(first=[[r[1].strftime('%a %-d %b'),r[3],r[11],r[6],r[7]] for r in f],months=[[*m[:3],m[3],sum(mi(r[1])==j for r in rows)] for j,m in enumerate(months)],cnt=cnt,total=len(rows)),open('plan.json','w'),ensure_ascii=False)
+wb.save(Path(__file__).with_name('mood-dabba-year-calendar.xlsx'))
