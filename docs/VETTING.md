@@ -25,11 +25,11 @@ Every third-party repo was cloned at a fixed commit and scanned for: piped insta
 
 Re-vet before updating any of these to a newer commit.
 
-## Reviewed 1 Jan 2027 for RozRush (nothing installed)
+## Reviewed 1 Jan 2027 for RozRush
 
 | Repo | Commit | Licence | Decision |
 |---|---|---|---|
-| pedrambuilds/youtube-agent-skill | `81ff0e012a2375c3edb882eb546e4f2f8bd9b289` | MIT | Worth adding, waiting for Dev: yt-thumb (thumbnails from a video file; runs locally, sends nothing) and yt-stats (weekly Studio report). The other ten overlap our yt-* skills |
+| pedrambuilds/youtube-agent-skill | `81ff0e012a2375c3edb882eb546e4f2f8bd9b289` | MIT | Installed on 2 Jan 2027 with Dev's yes: yt-thumb (thumbnails from a video file; runs locally, sends nothing) and yt-stats (weekly Studio report). The other ten overlap our yt-* skills |
 | AgriciDaniel/claude-youtube | `22bd7fe097365dc814d0f20214a3325708dc091c` | MIT | Newer version of ours; only removes vidIQ and TubeBuddy mentions. Optional |
 | doorlessai/stickman-video-director | `a2c66da7f8865c0f1463d2f465c48581a0039683` | MIT | Not installed: 2.3 GB, promotes paid services, and some styles imitate real studios. Look again if we make our own stickman videos |
 | sergebulaev/youtube-skills | `ace74da11c417d112fe787c68d7982f525cf048e` | MIT | Not installed: publishing flow is built around the Publora service |
