@@ -34,10 +34,22 @@ N=[
 ('150','K','Ben Skips Step One in Art Class','following instructions story','A following instructions story: Ben grabs his crayons before he puts his books away.','Soon his desk is a mess, and the paper he needs is gone.','listening',['listening skills for kids','school story for kids','classroom rules for kids']),
 ('106','K','Sophie Can\'t Find Her Favorite Book','being organized for kids','Being organized for kids starts with one missing storybook and one very messy room.','Sophie looks under the bed, behind the sofa and even in the toy box.','tidyup',['messy room','clean up story for kids','responsibility story for kids']),
 ]
+H=dict(clean='responsibility',listen='listening',sharing='sharing',giveup='nevergiveup',believe='believeinyourself',sorry='apology',forgive='forgiveness',team='teamwork',work='hardwork',friend='friendship',thanks='gratitude',brave='courage',calm='calm',different='beyourself',helping='helpingothers',happy='happiness',mistake='mistakes',grow='growingup',words='kindwords',sport='sportsmanship',waste='dontwastefood',promise='keepyourpromise',manners='goodmanners')
+for l in open(__file__.replace('batch2.py','batch3.txt')):
+    src,s_,th,t,ph,a,c=l.rstrip('\n').split('|'); h=H.get(th,th)
+    N.append((src,s_,t,ph,a,c,h,[{'K':'short moral story','A':'animal story','D':'dinosaur story','M':'magic story'}[s_],'story about '+{'giveup':'not giving up','team':'teamwork','believe':'believing in yourself','work':'hard work','friend':'friendship','thanks':'gratitude','brave':'courage','calm':'staying calm','different':'being different','sorry':'saying sorry','forgive':'forgiveness','clean':'responsibility','listen':'listening','grow':'growing up','happy':'happiness','mistake':'mistakes','words':'kind words','sport':'losing well','waste':'not wasting food','promise':'keeping promises','manners':'good manners','helping':'helping others'}.get(th,th),'3d animated story']))
 b=[o for o in json.load(open(sys.argv[1])) if o['qa']=='pass']
 for o in b: o['series']=SER[S1[o['id']]]; o['lines']=o['description'].split('\n')[:2]
 for i,(src,s,t,ph,a,c,h,tg) in enumerate(N):
     b.append(dict(id=f'R-{16+i:03d}',src=src,file=f'R-{16+i:03d}.mp4',kind='short',phrase=ph,originality='as-is',title=t,thumbText='',lines=[a,c],hashtags=['#'+h,'#storytime','#shorts'],tags=[ph]+tg+['rozrush'],audience='Made for kids',qa='pass',series=SER[s]))
+R=[('One of our short stories for kids: ','A short story with a heart: '),('stories about kindness for young children','stories about kindness'),('Animal stories for kids: ','An animal story: '),('Bedtime stories for kids: ','A bedtime story: '),(' for kids','')]
+def adult(t):  # Dev, 2 Jan 2027: no "for kids" wording in titles or descriptions (the audience setting stays Made for kids)
+    for x,y in R: t=t.replace(x,y)
+    return t
+for o in b:
+    o['lines']=[adult(x) for x in o['lines']]
+    o['phrase']={'animal stories for kids':'animal story','bedtime stories for kids':'bedtime story','short stories for kids':'short story'}.get(o['phrase'],adult(o['phrase']))
+    o['hashtags']=['#shortstory' if h=='#kidsstories' else h for h in o['hashtags']]
 for n,o in enumerate(b):
     nx=[f"Next story: {b[n+1]['title']}."] if n+1<len(b) else []
     o['description']='\n'.join(o.pop('lines')+['',f"Series: {o['series']}"]+nx+['','A new story at 8 AM, 1 PM and 8 PM US Eastern time.','New videos every day on RozRush.',' '.join(o['hashtags'])])
