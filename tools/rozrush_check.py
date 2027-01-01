@@ -29,6 +29,7 @@ def check(v):
     line1 = desc.split("\n")[0]
     if not desc: bad.append("no description")
     elif len(line1) > 125: warn.append(f"first description line {len(line1)} characters, aim for 125")
+    if len(desc.encode()) > 5000: bad.append(f"description {len(desc.encode())} bytes, YouTube's limit is 5000")
     phrase = v.get("phrase", "")
     if not phrase: bad.append("no search phrase")
     elif phrase.lower() not in (title + "\n" + line1).lower(): bad.append("phrase is in neither the title nor line 1")
