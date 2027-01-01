@@ -24,14 +24,14 @@ for d in range(30):
         ws.append([f"R-{n:03d}", d + 1, slot, t.strftime("%a %d %b, %I:%M %p"), i.strftime("%a %d %b, %I:%M %p"), kind, "", "", "", "Not made for kids (check each clip)", "Needs file", ""])
         for c in ws[ws.max_row]: c.fill = PatternFill("solid", fgColor=colour)
 for i, w in enumerate([8, 6, 11, 21, 21, 30, 34, 44, 50, 22, 13, 15], 1): ws.column_dimensions[get_column_letter(i)].width = w
-dv = DataValidation(type="list", formula1='"Needs file,File chosen,Edited,Checked,Scheduled,Live,Blocked"'); ws.add_data_validation(dv); dv.add(f"K2:K{n+1}")
+dv = DataValidation(type="list", formula1='"Needs file,File chosen,Checked,Scheduled,Live,Blocked"'); ws.add_data_validation(dv); dv.add(f"K2:K{n+1}")
 ws.freeze_panes = "D2"; ws.auto_filter.ref = ws.dimensions
 s = wb.create_sheet("Steps per video"); s.append(["Step", "What must be true before the next step"])
 for r in [
  ("1. Pick", "Clip is on the shortlist, its source and licence are noted, and it was not used before."),
  ("2. Check", "tools/check_clips.py says ok: vertical, 8 s to 3 min, 720p or better, has sound, not a duplicate."),
  ("3. Watch", "Watched in full. No watermark, other brand's character, real person, gore or adult content."),
- ("4. Edit", "Adds our own story or commentary, not a description of the action, and a new opening."),
+ ("4. Keep as is", "Dev chose on 2 Jan 2027 to post the clips unedited. Re-editing stays an option if reach is low."),
  ("5. Package", "English title under 60 characters that says what happens; 2 to 3 line description; at most 3 hashtags."),
  ("6. Audience", "Cartoons aimed at children must be set to Made for kids on that video, or left out."),
  ("7. Upload", "YouTube Studio on the Mac, RozRush channel checked first. Stop on any copyright claim."),
