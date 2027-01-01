@@ -1,6 +1,6 @@
 ---
 name: mooddabba-show-bible
-description: Mood Dabba's cast, four moods, look, formats and story rules. Use before writing, drawing, voicing or packaging any Mood Dabba Short.
+description: RETIRED. Draft brand Mood Dabba, never launched. Do not use for RozRush; kept for reference only.
 ---
 # Mood Dabba show bible
 

@@ -1,6 +1,6 @@
 # Runbook
 
-> **30 Dec 2026:** the channel is becoming Mood Dabba (see `CLAUDE.md`). The daily run below is paused and still written for the kids channel; rewrite sections 1 and 3 before switching it on. Section 2's browser and upload rules still apply.
+> **2 Jan 2027:** the channel is now RozRush, English only (see `CLAUDE.md`). The daily run below is paused and still written for the kids channel; rewrite sections 1 and 3 before switching it on. Section 2's browser and upload rules still apply.
 
 Every item moves through: `idea → scripted → qa_passed → packaged → voiced → rendered → scheduled → live`, or `blocked` with a reason.
 
