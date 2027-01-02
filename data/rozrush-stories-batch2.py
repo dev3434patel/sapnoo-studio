@@ -50,6 +50,11 @@ for o in b:
     o['lines']=[adult(x) for x in o['lines']]
     o['phrase']={'animal stories for kids':'animal story','bedtime stories for kids':'bedtime story','short stories for kids':'short story'}.get(o['phrase'],adult(o['phrase']))
     o['hashtags']=['#shortstory' if h=='#kidsstories' else h for h in o['hashtags']]
+# Closer look, 2 Jan 2027 (see /mnt/project-files/daily-three/review/closer.tsv): 14 stories and 19 Kids Tales dropped.
+DROP={f'R-{x}' for x in '023 040 051 070 084 109 127 144 162 167 176 177 186 195'.split()}|{f'R-{x}' for x in range(198,219) if x not in (205,216)}
+SWAP=dict(zip(('R-023','R-040','R-051','R-070','R-084'),('R-192','R-193','R-194','R-196','R-197')))  # already scheduled: keep everyone else's slot
+by={o['id']:o for o in b}
+b=[by[SWAP.get(o['id'],o['id'])] for o in b if (o['id'] in SWAP or o['id'] not in DROP) and o['id'] not in SWAP.values()]
 for n,o in enumerate(b):
     nx=[f"Next story: {b[n+1]['title']}."] if n+1<len(b) else []
     o['description']='\n'.join(o.pop('lines')+['',f"Series: {o['series']}"]+nx+['','A new story at 8 AM, 1 PM and 8 PM US Eastern time.','New videos every day on RozRush.',' '.join(o['hashtags'])])
